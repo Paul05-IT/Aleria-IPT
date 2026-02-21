@@ -1,0 +1,10 @@
+{% extends 'library/base.html' %}
+{% block content %}<div class="card"><h1>Add Book</h1><form method="POST">{% csrf_token %}
+<div class="form-group"><label>Title:</label><input type="text" name="title" required></div>
+<div class="form-group"><label>ISBN:</label><input type="text" name="isbn" required></div>
+<div class="form-group"><label>Author:</label><select name="author_id" required><option value="">Select Author</option>
+{% for author in authors %}<option value="{{author.author_id}}">{{author.author_name}}</option>{% endfor %}</select></div>
+<div class="form-group"><label>Library:</label><select name="library_id" required><option value="">Select Library</option>
+{% for lib in libraries %}<option value="{{lib.library_id}}">{{lib.library_name}}</option>{% endfor %}</select></div>
+<div class="actions"><button class="btn">Create</button><a href="{% url 'book_list' %}" class="btn btn-secondary">Cancel</a></div>
+</form></div>{% endblock %}

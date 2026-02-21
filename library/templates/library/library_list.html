@@ -1,0 +1,9 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<div class="card"><h1>Libraries</h1><a href="{% url 'create_library' %}" class="btn">Add Library</a>
+<table><thead><tr><th>ID</th><th>Name</th><th>Address</th><th>Actions</th></tr></thead><tbody>
+{% for lib in libraries %}<tr><td>{{lib.library_id}}</td><td>{{lib.library_name}}</td><td>{{lib.address}}</td>
+<td><a href="{% url 'update_library' lib.library_id %}" class="btn btn-secondary">Edit</a>
+<a href="{% url 'delete_library' lib.library_id %}" class="btn btn-danger">Delete</a></td></tr>
+{% empty %}<tr><td colspan="4" class="empty-state">No libraries found.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

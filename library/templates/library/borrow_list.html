@@ -1,0 +1,9 @@
+{% extends 'library/base.html' %}
+{% block content %}<div class="card"><h1>Borrow Records</h1><a href="{% url 'create_borrow' %}" class="btn btn-secondary">New Borrow</a>
+<table><thead><tr><th>ID</th><th>Member</th><th>Book</th><th>Borrow Date</th><th>Return Date</th><th>Actions</th></tr></thead><tbody>
+{% for borrow in borrows %}<tr><td>{{borrow.borrow_id}}</td><td>{{borrow.member.name}}</td><td>{{borrow.book.title}}</td>
+<td>{{borrow.borrow_date}}</td><td>{{borrow.return_date|default:"Not Returned"}}</td>
+<td><a href="{% url 'update_borrow' borrow.borrow_id %}" class="btn btn-secondary">Edit</a>
+<a href="{% url 'delete_borrow' borrow.borrow_id %}" class="btn btn-danger">Delete</a></td></tr>
+{% empty %}<tr><td colspan="6" class="empty-state">No borrow records found.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

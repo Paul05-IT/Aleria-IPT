@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Aleria Library System{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Exo 2', sans-serif; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e4e4e4;
+            min-height: 100vh;
+        }
+        
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 0, 128, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(10, 10, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-right: 2px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 5px 0 30px rgba(0, 255, 255, 0.2);
+            z-index: 100;
+            overflow-y: auto;
+        }
+        
+        .logo {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .logo h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo p {
+            color: #00ffff;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        
+        nav ul {
+            list-style: none;
+            padding: 2rem 0;
+        }
+        
+        nav li {
+            margin: 0.5rem 0;
+        }
+        
+        nav a {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            color: #e4e4e4;
+            text-decoration: none;
+            font-weight: 600;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2));
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: #00ffff;
+            border-left-color: #00ffff;
+            background: rgba(0, 255, 255, 0.1);
+            padding-left: 2rem;
+            box-shadow: inset 5px 0 10px rgba(0, 255, 255, 0.3);
+        }
+        
+        nav a:hover::before {
+            width: 100%;
+        }
+        
+        .nav-icon {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: rgba(20, 20, 40, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+                        0 0 30px rgba(0, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4),
+                        0 0 40px rgba(0, 255, 255, 0.2);
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00ffff;
+            margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 3px solid #ff00ff;
+            padding-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: linear-gradient(135deg, #00ffff, #0080ff);
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-right: 0.7rem;
+            margin-bottom: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 255, 255, 0.5);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff00ff, #ff0080);
+            box-shadow: 0 5px 15px rgba(255, 0, 255, 0.3);
+        }
+        
+        .btn-danger:hover {
+            box-shadow: 0 8px 25px rgba(255, 0, 255, 0.5);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #00ff88, #00ffff);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.5);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 1.5rem;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        
+        th, td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, rgba(0, 128, 255, 0.3), rgba(0, 255, 255, 0.3));
+            color: #00ffff;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #00ffff;
+        }
+        
+        tr {
+            transition: all 0.3s ease;
+        }
+        
+        tr:nth-child(even) {
+            background: rgba(0, 255, 255, 0.05);
+        }
+        
+        tr:hover {
+            background: rgba(0, 255, 255, 0.15);
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.9rem;
+            background: rgba(10, 10, 30, 0.6);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 8px;
+            color: #e4e4e4;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #00ffff;
+            background: rgba(10, 10, 30, 0.8);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        
+        .actions {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .alert {
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            background: rgba(255, 153, 0, 0.2);
+            border-left: 4px solid #ff9900;
+            color: #ffcc00;
+            box-shadow: 0 5px 15px rgba(255, 153, 0, 0.2);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(10, 10, 30, 0.5);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00ffff, #ff00ff);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #ff00ff, #00ffff);
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h1>ALERIA</h1>
+            <p>LIBRARY SYSTEM</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{% url 'home' %}"><span class="nav-icon">🏠</span> Dashboard</a></li>
+                <li><a href="{% url 'library_list' %}"><span class="nav-icon">🏢</span> Libraries</a></li>
+                <li><a href="{% url 'author_list' %}"><span class="nav-icon">✍️</span> Authors</a></li>
+                <li><a href="{% url 'book_list' %}"><span class="nav-icon">📚</span> Books</a></li>
+                <li><a href="{% url 'member_list' %}"><span class="nav-icon">👥</span> Members</a></li>
+                <li><a href="{% url 'borrow_list' %}"><span class="nav-icon">📋</span> Borrow Records</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="main-content">
+        <div class="container">{% block content %}{% endblock %}</div>
+    </div>
+</body>
+</html>

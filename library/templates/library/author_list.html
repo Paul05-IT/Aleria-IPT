@@ -1,0 +1,8 @@
+{% extends 'library/base.html' %}
+{% block content %}<div class="card"><h1>Authors</h1><a href="{% url 'create_author' %}" class="btn">Add Author</a>
+<table><thead><tr><th>ID</th><th>Name</th><th>Actions</th></tr></thead><tbody>
+{% for author in authors %}<tr><td>{{author.author_id}}</td><td>{{author.author_name}}</td>
+<td><a href="{% url 'update_author' author.author_id %}" class="btn btn-secondary">Edit</a>
+<a href="{% url 'delete_author' author.author_id %}" class="btn btn-danger">Delete</a></td></tr>
+{% empty %}<tr><td colspan="3" class="empty-state">No authors found.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

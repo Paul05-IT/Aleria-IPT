@@ -1,0 +1,11 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<div class="card"><h1>Aleria Library Management System</h1>
+<p>Welcome! Manage your libraries, authors, books, members, and borrowing records.</p>
+<div class="quick-actions">
+<a href="{% url 'create_library' %}" class="btn">Add Library</a>
+<a href="{% url 'create_author' %}" class="btn">Add Author</a>
+<a href="{% url 'create_book' %}" class="btn">Add Book</a>
+<a href="{% url 'create_member' %}" class="btn">Add Member</a>
+<a href="{% url 'create_borrow' %}" class="btn btn-secondary">New Borrow</a>
+</div></div>{% endblock %}
